@@ -67,7 +67,13 @@ on:
         default: true
         required: false
         type: boolean
-
+        
+      youfixplaybackissues:
+        description: "Integrate YouFixPlaybackIssues"
+        default: false
+        required: false
+        type: boolean
+        
       youchoose:
         description: "Integrate YouChooseQuality"
         default: true
@@ -396,7 +402,7 @@ jobs:
           mv packages/*.deb ${{ github.workspace }}/nativeshare.deb
 
       - name: Clone and Build YouFixPlaybackIssues
-        if: steps.cache_tweaks.outputs.cache_youfixplaybackissues_hit != 'true'
+        if: inputs.youfixplaybackissues == true && steps.cache_tweaks.outputs.cache_youfixplaybackissues_hit != 'true'
         run: |
           git clone --quiet --depth=1 https://github.com/mrdrvt99/YouFixPlaybackIssues.git
           cd YouFixPlaybackIssues/YouFixPlaybackIssues && make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:${SDK_VERSION}
@@ -421,9 +427,12 @@ jobs:
             tweaks+=("OpenYouTubeSafariExtension.appex")
           fi
           for f in *.deb; do
-            if [ -f "$f" ]; then
-              tweaks+=("$f")
+            [ -f "$f" ] || continue
+            if [ "$f" = "youfixplaybackissues.deb" ] && [ "${{ inputs.youfixplaybackissues }}" != "true" ]; then
+              echo "Skipping YouFixPlaybackIssues"
+              continue
             fi
+            tweaks+=("$f")
           done
           ipa_name="YouTubePlus_${YT_VERSION}_${YTL_VERSION}.ipa"
           cyan -i youtube.ipa -o "$ipa_name" -uwesf "${tweaks[@]}" -n "$DISPLAY_NAME" -b "$BUNDLE_ID"
