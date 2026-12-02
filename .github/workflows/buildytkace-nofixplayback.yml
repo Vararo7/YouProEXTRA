@@ -140,7 +140,7 @@ jobs:
       - name: Hide Sensitive Inputs
         uses: levibostian/action-hide-sensitive-inputs@v1
         with:
-          exclude_inputs: bundle_id,display_name,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,yougetcaption,demc,ytlowcontrastmode,youchoose,ythold,volumeboost,nativeshare,opensafari,pleasedontstopthemusic
+          exclude_inputs: bundle_id,display_name,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,yougetcaption,demc,ytlowcontrastmode,youchoose,ythold,volumeboost,nativeshare,opensafari,pleasedontstopthemusic,youfixplaybackissues
 
       - name: Download and Validate IPA
         env:
